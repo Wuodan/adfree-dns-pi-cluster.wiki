@@ -145,7 +145,7 @@ sudo gluster peer probe rpi0w-1
 sudo gluster peer probe rpi0w-2
 ```
 
-Check the connections with
+Check the connections with:
 ```
 sudo gluster pool list
 ```
@@ -193,3 +193,27 @@ and on another node list the file and delete it:
 ls -l /mnt/gluster/mount/docker/test
 sudo rm /mnt/gluster/mount/docker/test
 ```
+
+## Setup a first Docker service: AdGuardHome
+AdGuardHome is a DNS server and a DNS sinkhole for ads & tracking. It acts as DNS server in the network by:
+* answering to DNS lookups
+* asking other DNS servers for lookups
+* caching
+
+Lookups for ads & tracking sites are filtered by filter lists.
+
+From one Pi, deploy a first service for AdGuardHome with:
+```
+docker service create \
+  --name adguardhome \
+  --replicas 1 \
+  --mount type=bind,source=/mnt/gluster/mount/docker/adguardhome/work,target=/opt/adguardhome/work \
+  --mount type=bind,source=/mnt/gluster/mount/docker/adguardhome/conf,target=/opt/adguardhome/conf \
+  --publish 53:53/tcp --publish 53:53/udp \
+  --publish 80:80/tcp --publish 3000:3000/tcp \
+  --publish 443:443/tcp \
+  --publish 853:853/tcp \
+  wuodan/adguardhome
+```
+
+> _Note: The official Docker image `adguard/adguardhome` for ADGuardHome does not work on the Pi Zero. Thus the `wuodan/adguardhome` image is used here. See [here](https://github.com/AdguardTeam/AdGuardHome/issues/2133#issuecomment-754871034) for more info._
