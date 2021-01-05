@@ -258,3 +258,4 @@ The web console of AdGuardHome quickly shows the DNS queries.
 * pixelserv-tls as Docker service
 * Traefik so both AdGuardHome and pixelserv-tls can use ports 80 and 443
 * Grafana for fancy metrics
+* I still want that LED to do something
