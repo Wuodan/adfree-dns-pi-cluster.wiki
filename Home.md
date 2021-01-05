@@ -92,9 +92,9 @@ Disable cloud-init or it will reset hostname and hosts-file. Execute:
 
 `sudo touch /etc/cloud/cloud-init.disabled`
 
+_Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
+
 ### Reduce power consumption
 To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too.
-* Turn off HDMI (30mW): `sudo /opt/vc/bin/tvservice -o`
-* Turn off bluetooth (): `echo 'dtoverlay=pi3-disable-bt' | sudo tee -a /boot/config.txt`
-
-_Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
+* Turn off HDMI: `sudo /opt/vc/bin/tvservice -o`
+* Turn off bluetooth: `echo 'dtoverlay=pi3-disable-bt' | sudo tee -a /boot/config.txt`
