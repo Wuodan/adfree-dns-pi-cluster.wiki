@@ -222,7 +222,7 @@ This creates a service named `adguardhome` with one container (`replicas`) on a 
 1. `/mnt/gluster/mount/docker/adguardhome/conf`
 1. `/mnt/gluster/mount/docker/adguardhome/work`
 
-The ports are documented [here](https://hub.docker.com/r/adguard/adguardhome). The ports to run a DHCP server are not used here.
+The ports are documented [here](https://hub.docker.com/r/adguard/adguardhome). The ports to run a DHCP server are not used in this service.
 
 List the tasks of the service with:
 ```
