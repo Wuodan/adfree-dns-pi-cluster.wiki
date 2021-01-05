@@ -186,6 +186,6 @@ sudo touch /mnt/gluster/mount/docker/test
 ```
 and on another node list the file and delete it:
 ```
-ls /mnt/gluster/mount/docker/test
+ls -l /mnt/gluster/mount/docker/test
 sudo rm /mnt/gluster/mount/docker/test
 ```
