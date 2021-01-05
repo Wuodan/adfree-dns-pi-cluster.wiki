@@ -107,6 +107,8 @@ To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too. 
 * Turn off HDMI: `sudo /opt/vc/bin/tvservice -o`
 * Turn off bluetooth: `printf '\n# disable bluetooth\ndtoverlay=pi3-disable-bt\n' | sudo tee -a /boot/config.txt`
 
+> _Note: Having the onboard LED blink on the node where AdGuardHome is running would be cool._
+
 ### Edit hosts file
 Add the other 2 Pis to /etc/hosts (replace ip-address and don't add the current Pi itself):
 ```
