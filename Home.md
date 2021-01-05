@@ -77,4 +77,24 @@ _Note: If the script fails with `BLKRRPART failed: Device or resource busy`, the
 
 If the above works, set a new hostname `rpi0w-1` in the wifi.yaml file and flash the second microSD card. Repeat for the third card with hostname `rpi0w-2`.
 
+## Pi initial setup
 
+### Check date/time
+On each Pi, first execute `date` to check if it picked up a correct date/time from NTP.
+
+If not, execute `sudo /etc/init.d/ntp stop && sudo ntpd -q  -g && sudo reboot`.
+
+### Set new password
+Set a new password with `passwd`.
+
+### Disable cloud-init
+Disable cloud-init or it will reset hostname and hosts-file. Execute:
+
+`sudo touch /etc/cloud/cloud-init.disabled`
+
+### Reduce power consumption
+To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too.
+* Turn off HDMI (30mW): `sudo /opt/vc/bin/tvservice -o`
+* Turn off bluetooth (): `echo 'dtoverlay=pi3-disable-bt' | sudo tee -a /boot/config.txt`
+
+_Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
