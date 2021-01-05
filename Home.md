@@ -102,8 +102,8 @@ To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too. 
 
 ### Edit hosts file
 Add the other 2 Pis to /etc/hosts (replace ip-address and don't add the current Pi itself):
-* printf '\n<ip-adress> rpi0w-1\n' | sudo tee -a /etc/hosts
-* printf '\n<ip-adress> rpi0w-2\n' | sudo tee -a /etc/hosts
+* printf '\nip-adress rpi0w-1\n' | sudo tee -a /etc/hosts
+* printf '\nip-adress rpi0w-2\n' | sudo tee -a /etc/hosts
 
 ### Update OS and reboot
 `sudo apt update && sudo apt full-upgrade -y && sudo reboot`
