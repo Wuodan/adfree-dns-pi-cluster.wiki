@@ -233,3 +233,19 @@ to see:
 ID             NAME                IMAGE                       NODE      DESIRED STATE   CURRENT STATE           ERROR     PORTS
 xw46apys0cdx   adguardhome.1       wuodan/adguardhome:latest   rpi0w-0   Running         Running 2 hours ago               
 ```
+
+In a browser open port `3000` of **any** Pi ([http://rpi0w-2:3000](http://rpi0w-2:3000)) to start the web-setup of AdGuardHome. After the web-setup you are be redirected to port `80` and port `3000` is no longer available.
+
+The above output shows the container running on node `rpi0w-0`. That little bugger is about to die! sssh to its console and kill it.
+```
+sudo reboot
+```
+
+From another Pi, repeatedly check the service until a new container is started:
+```
+docker service ps adguardhome
+```
+
+Open AdGuardHome in your browser ([http://rpi-1](http://rpi-1) so check if your settings were preserved. The configuration file of AdGuardHome is in `/mnt/gluster/mount/docker/adguardhome/conf`.
+
+
