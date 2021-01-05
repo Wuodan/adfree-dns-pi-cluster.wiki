@@ -42,10 +42,10 @@ The Raspberry Pi Zero W have only WLan, so we need to set that up before the fir
 
 **On your Linux computer:**
 
-`
+```
 curl -LO https://github.com/hypriot/flash/releases/latest/download/flash
 chmod +x flash
-`
+```
 
 In the same folder create a file wifi.yaml with the content of [setup-SDcard/wifi.yaml](https://github.com/Wuodan/adfree-dns-pi-cluster/blob/main/setup-SDcard/wifi.yaml).
 
@@ -60,11 +60,16 @@ On the command line, run `lsblk`.
 
 Place a microSD card into the card reader and plug it into your computer.
 
-Run `lsblk` to find out if the SD card is visible.
+Run `lsblk` to find out if the SD card is visible:
+```
+lsblk
+```
 
 Finally flash the downloaded HypriotOS image with:
 
-`./flash --userdata wifi.yaml <path-to-image>`
+```
+./flash --userdata wifi.yaml <path-to-image>
+```
 
 > _Note: If the script fails with `BLKRRPART failed: Device or resource busy`, then try [this version](https://github.com/Wuodan/flash/blob/hdparm_in_loop/flash), see this [pull-request](https://github.com/hypriot/flash/pull/192)._
 
@@ -90,7 +95,9 @@ Set a new password with `passwd`.
 ### Disable cloud-init
 Disable cloud-init or it will reset hostname and hosts-file. Execute:
 
-`sudo touch /etc/cloud/cloud-init.disabled`
+```
+sudo touch /etc/cloud/cloud-init.disabled
+```
 
 > _Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
 
@@ -102,11 +109,15 @@ To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too. 
 
 ### Edit hosts file
 Add the other 2 Pis to /etc/hosts (replace ip-address and don't add the current Pi itself):
-* `echo 'ip-adress rpi0w-1' | sudo tee -a /etc/hosts`
-* `echo 'ip-adress rpi0w-2' | sudo tee -a /etc/hosts`
+```
+echo 'ip-adress rpi0w-1' | sudo tee -a /etc/hosts
+echo 'ip-adress rpi0w-2' | sudo tee -a /etc/hosts
+```
 
 ### Update OS and reboot
-`sudo apt update && sudo apt full-upgrade -y && sudo reboot`
+```
+sudo apt update && sudo apt full-upgrade -y && sudo reboot
+```
 
 ## Persistent storage with GlusterFS
 Any application wanting to persist data needs a persistent storage. And with GlusterFS we can set up a volume - shared over the network - so all nodes have the same data.
@@ -114,15 +125,24 @@ Any application wanting to persist data needs a persistent storage. And with Glu
 ### Install GlusterFS
 On each Pi, run:
 
-`sudo apt install glusterfs-server -y && sudo systemctl enable glusterd  && sudo service glusterd start`
+```
+sudo apt install glusterfs-server -y
+sudo systemctl enable glusterd
+sudo service glusterd start
+```
 
 From one Pi (rpi0w-0) probe the other 2 nodes:
 
-`sudo gluster peer probe rpi0w-1`
+```
+sudo gluster peer probe rpi0w-1
+sudo gluster peer probe rpi0w-2
+```
 
-`sudo gluster peer probe rpi0w-2`
-
-Check the connections with `sudo gluster pool list` to see something like:
+Check the connections with
+```
+sudo gluster pool list
+```
+to see something like:
 ```
 UUID                                    Hostname        State
 733cb85d-11fd-4d38-acb1-1ebc73e86616    rpi0w-1         Connected 
