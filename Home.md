@@ -171,7 +171,8 @@ sudo gluster volume info
 
 On each Pi, mount the volume and add it to `/etc/fstab`:
 ```
-echo 'localhost:/docker /mnt/gluster/mount/docker glusterfs defaults,_netdev,backupvolfile-server=localhost 0 0' | sudo tee -a /etc/fstab
+echo 'localhost:/docker /mnt/gluster/mount/docker glusterfs defaults,_netdev,backupvolfile-server=localhost 0 0' \
+  | sudo tee -a /etc/fstab
 sudo mount.glusterfs localhost:/docker /mnt/gluster/mount/docker
 sudo chown -R root:docker /mnt/gluster/mount/docker
 ```
