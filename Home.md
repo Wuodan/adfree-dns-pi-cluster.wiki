@@ -95,7 +95,8 @@ Disable cloud-init or it will reset hostname and hosts-file. Execute:
 _Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
 
 ### Reduce power consumption
-To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too.
+To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too. (More info [here](https://www.pidramble.com/wiki/benchmarks/power-consumption), [here](https://www.jeffgeerling.com/blogs/jeff-geerling/controlling-pwr-act-leds-raspberry-pi) and [here](https://learn.pi-supply.com/make/how-to-save-power-on-your-raspberry-pi/#switch-off-usb-lan-ic).)
+
 * Turn off HDMI: `sudo /opt/vc/bin/tvservice -o`
 * Turn off bluetooth: `printf '\n# disable bluetooth\ndtoverlay=pi3-disable-bt\n' | sudo tee -a /boot/config.txt`
 
