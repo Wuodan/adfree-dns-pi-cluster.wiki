@@ -176,3 +176,16 @@ echo 'localhost:/docker /mnt/gluster/mount/docker glusterfs defaults,_netdev,bac
 sudo mount.glusterfs localhost:/docker /mnt/gluster/mount/docker
 sudo chown -R root:docker /mnt/gluster/mount/docker
 ```
+
+GlusterFS internally stores data in `/mnt/gluster/volume/docker`, best not edit anything in there.
+But the volume is visible on `/mnt/gluster/mount/docker` so let's test it.
+
+On one node, create a file:
+```
+sudo touch /mnt/gluster/mount/docker/test
+```
+and on another node list the file and delete it:
+```
+ls /mnt/gluster/mount/docker/test
+sudo rm /mnt/gluster/mount/docker/test
+```
