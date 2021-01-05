@@ -223,3 +223,13 @@ This creates a service named `adguardhome` with one container (`replicas`) on a 
 1. `/mnt/gluster/mount/docker/adguardhome/work`
 
 The ports are documented [here](https://hub.docker.com/r/adguard/adguardhome). The ports to run a DHCP server are not used here.
+
+List the tasks of the service with:
+```
+docker service ps adguardhome
+```
+to see:
+```
+ID             NAME                IMAGE                       NODE      DESIRED STATE   CURRENT STATE           ERROR     PORTS
+xw46apys0cdx   adguardhome.1       wuodan/adguardhome:latest   rpi0w-0   Running         Running 2 hours ago               
+```
