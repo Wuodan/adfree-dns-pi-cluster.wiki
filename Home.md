@@ -52,9 +52,9 @@ In the same folder create a file wifi.yaml with the content of [setup-SDcard/wif
 1. Set the value of `country` to your 2 letter country code.
 1. Set the value of `ssid` to your ssid.
 1. Generate an encrypted PSK on the command line with: `wpa_passphrase "your-ssid"`. You will be asked for the password.
-1. Set the value of psk to the output of the last step without quotes (see [here](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)).
-1. Set name to a username you like
-1. Set hostname to `rpi0w-0` (Raspberry Pi Zero W number 0)
+1. Set the value of `psk` to the output of the last step without quotes (see [here](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)).
+1. Set `name` to a username you like
+1. Set `hostname` to `rpi0w-0` (Raspberry Pi Zero W number 0)
 
 On the command line, run `lsblk`.
 
