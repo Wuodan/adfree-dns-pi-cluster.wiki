@@ -252,3 +252,9 @@ Open AdGuardHome in your browser ([http://rpi-1](http://rpi-1)) to check if your
 In the admin console of your router, add as many IP-addresses of Pis as you can. My home router allows 2, which is enough for a simple fail-over scenario.
 
 The web console of AdGuardHome quickly shows the DNS queries.
+
+## Next steps
+* Certificates for https (dehydrated to auto-refresh for DynDns)
+* pixelserv-tls as Docker service
+* Traefik so both AdGuardHome and pixelserv-tls can use ports 80 and 443
+* Grafana for fancy metrics
