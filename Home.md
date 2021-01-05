@@ -32,7 +32,18 @@ The final application consists of:
 
 **On your Linux computer:**
 
-Download the latest [Hypriot Docker Image](https://blog.hypriot.com/downloads/) for Raspberry Pi.
+Download the latest [Hypriot image](https://blog.hypriot.com/downloads/) for Raspberry Pi.
 
 ### flash: Script to burn HypriotOS to SD card
-The Raspberry Pi Zero W have only WLan, so we need to set that up before the first boot.
+The Raspberry Pi Zero W have only WLan, so we need to set that up before the first boot. For this we use flash and a config file (see bottom of https://blog.hypriot.com/faq/).
+
+_**Note:** In Raspbian we could place a wpa_supplicant.conf file on the SD card (see [Setting up a Raspberry Pi headless](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md), but I don't know if this would work with HypriotOS._
+
+**On your Linux computer:**
+`
+curl -LO https://github.com/hypriot/flash/releases/latest/download/flash
+chmod +x flash
+`
+In the same folder create a file wifi.yaml with this content:
+
+
