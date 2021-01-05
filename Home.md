@@ -248,4 +248,7 @@ docker service ps adguardhome
 
 Open AdGuardHome in your browser ([http://rpi-1](http://rpi-1) so check if your settings were preserved. The configuration file of AdGuardHome is in `/mnt/gluster/mount/docker/adguardhome/conf`.
 
+### Set new DNS server on the router
+In the admin console of your router, add as many IP-addresses of Pis as you can. My home router allows 2, which is enough for a simple fail-over scenario.
 
+The web console of AdGuardHome quickly shows the DNS queries.
