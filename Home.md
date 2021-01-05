@@ -197,7 +197,7 @@ sudo rm /mnt/gluster/mount/docker/test
 ## Setup a first Docker service: AdGuardHome
 AdGuardHome is a DNS server and a DNS sinkhole for ads & tracking. It acts as DNS server in the network by:
 * answering to DNS lookups
-* asking other DNS servers for lookups
+* forwarding lookups to other DNS servers
 * caching
 
 Lookups for ads & tracking sites are filtered by filter lists.
