@@ -38,7 +38,7 @@ Download the latest [Hypriot image](https://blog.hypriot.com/downloads/) for Ras
 ### flash: Script to burn HypriotOS to SD card
 The Raspberry Pi Zero W have only WLan, so we need to set that up before the first boot. For this we use flash and a config file (see bottom of https://blog.hypriot.com/faq/).
 
-_**Note:** In Raspbian we could place a wpa_supplicant.conf file on the SD card (see [Setting up a Raspberry Pi headless](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md), but I don't know if this would work with HypriotOS._
+> _**Note:** In Raspbian we could place a wpa_supplicant.conf file on the SD card (see [Setting up a Raspberry Pi headless](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md), but I don't know if this would work with HypriotOS._
 
 **On your Linux computer:**
 
@@ -66,7 +66,7 @@ Finally flash the downloaded HypriotOS image with:
 
 `./flash --userdata wifi.yaml <path-to-image>`
 
-_Note: If the script fails with `BLKRRPART failed: Device or resource busy`, then try [this version](https://github.com/Wuodan/flash/blob/hdparm_in_loop/flash), see this [pull-request](https://github.com/hypriot/flash/pull/192)._
+> _Note: If the script fails with `BLKRRPART failed: Device or resource busy`, then try [this version](https://github.com/Wuodan/flash/blob/hdparm_in_loop/flash), see this [pull-request](https://github.com/hypriot/flash/pull/192)._
 
 ## Boot a Raspberry Pi
 
@@ -92,7 +92,7 @@ Disable cloud-init or it will reset hostname and hosts-file. Execute:
 
 `sudo touch /etc/cloud/cloud-init.disabled`
 
-_Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
+> _Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
 
 ### Reduce power consumption
 To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too. (More info [here](https://www.pidramble.com/wiki/benchmarks/power-consumption), [here](https://www.jeffgeerling.com/blogs/jeff-geerling/controlling-pwr-act-leds-raspberry-pi) and [here](https://learn.pi-supply.com/make/how-to-save-power-on-your-raspberry-pi/#switch-off-usb-lan-ic).)
