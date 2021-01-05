@@ -217,3 +217,9 @@ docker service create \
 ```
 
 > _Note: The official Docker image `adguard/adguardhome` for ADGuardHome does not work on the Pi Zero. Thus the `wuodan/adguardhome` image is used here. See [here](https://github.com/AdguardTeam/AdGuardHome/issues/2133#issuecomment-754871034) for more info._
+
+This creates a service named `adguardhome` with one container (`replicas`) on a random node. Data is stored in:
+1. `/mnt/gluster/mount/docker/adguardhome/conf`
+1. `/mnt/gluster/mount/docker/adguardhome/work`
+
+The ports are documented [here](https://hub.docker.com/r/adguard/adguardhome). The ports to run a DHCP server are not used here.
