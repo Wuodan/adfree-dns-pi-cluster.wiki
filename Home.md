@@ -75,6 +75,6 @@ _Note: If the script fails with `BLKRRPART failed: Device or resource busy`, the
 1. On the router note the IP of the Pi and tell the router to always assign the same IP.
 1. SSH into the Pi
 
-If the above works, set a new hostname 'rpi0w-1' in the wifi.yaml file and flash the second microSD card. Repeat for the third card with hostname 'rpi0w-2'.
+If the above works, set a new hostname `rpi0w-1` in the wifi.yaml file and flash the second microSD card. Repeat for the third card with hostname `rpi0w-2`.
 
 
