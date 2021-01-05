@@ -68,6 +68,13 @@ Finally flash the downloaded HypriotOS image with:
 
 _Note: If the script fails with `BLKRRPART failed: Device or resource busy`, then try [this version](https://github.com/Wuodan/flash/blob/hdparm_in_loop/flash), see this [pull-request](https://github.com/hypriot/flash/pull/192)._
 
+## Boot a Raspberry Pi
 
+1. Put the SD card in a Raspberry Pi and power it up. Place it close to the router for better network speed.
+1. On the router check if the Pi is connecting.
+1. On the router note the IP of the Pi and tell the router to always assign the same IP.
+1. SSH into the Pi
+
+If the above works, set a new hostname 'rpi0w-1' in the wifi.yaml file and flash the second microSD card. Repeat for the third card with hostname 'rpi0w-2'.
 
 
