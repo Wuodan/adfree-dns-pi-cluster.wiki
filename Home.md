@@ -107,3 +107,17 @@ Add the other 2 Pis to /etc/hosts (replace ip-address and don't add the current 
 
 ### Update OS and reboot
 `sudo apt update && sudo apt full-upgrade -y && sudo reboot`
+
+## Persistent storage with GlusterFS
+Any application wanting to persist data needs a persistent storage. And with GlusterFS we can set up a volume - shared over the network - so all nodes have the same data.
+
+### Install GlusterFS
+On each Pi, run:
+
+`sudo apt install glusterfs-server -y && sudo systemctl enable glusterd  && sudo service glusterd start`
+
+From one Pi (rpi0w-0) probe the other 2 nodes:
+
+`sudo gluster peer probe rpi0w-1
+
+sudo gluster peer probe rpi0w-2`
