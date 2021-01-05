@@ -66,6 +66,8 @@ Finally flash the downloaded HypriotOS image with:
 
 `./flash --userdata wifi.yaml <path-to-image>`
 
+_Note: If the script fails with `BLKRRPART failed: Device or resource busy`, then try [this version](https://github.com/Wuodan/flash/blob/hdparm_in_loop/flash), see this [pull-request](https://github.com/hypriot/flash/pull/192)._
+
 
 
 
