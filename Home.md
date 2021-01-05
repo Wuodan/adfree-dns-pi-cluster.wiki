@@ -8,6 +8,7 @@ There are many articles about Docker on RaspberryPi. I will document my setup he
 ### Hardware
 - 3 * Raspberry Pi Zero W (plus a microSD card and power supply for each)
 - A computer running Linux
+- A card reader for the microSD cards
 - Admin access to your router
 
 The [Raspberry Pi Zero W](https://www.raspberrypi.org/products/raspberry-pi-zero-w/) is cheap and has wireless LAN so we can avoid the hassle with cables.
@@ -45,7 +46,25 @@ _**Note:** In Raspbian we could place a wpa_supplicant.conf file on the SD card 
 curl -LO https://github.com/hypriot/flash/releases/latest/download/flash
 chmod +x flash
 `
-In the same folder create a file wifi.yaml with this content:
+
+In the same folder create a file wifi.yaml with the content of [setup-SDcard/wifi.yaml](https://github.com/Wuodan/adfree-dns-pi-cluster/blob/main/setup-SDcard/wifi.yaml).
+
+1. Set the value of `country` to your 2 letter country code.
+1. Set the value of `ssid` to your ssid.
+1. Generate an encrypted PSK on the command line with: `wpa_passphrase "your-ssid"`. You will be asked for the password.
+1. Set the value of psk to the output of the last step without quotes (see [here](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)).
+1. Set name to a username you like
+1. Set hostname to `rpi0w-0` (Raspberry Pi Zero W number 0)
+
+On the command line, run `lsblk`.
+
+Place a microSD card into the card reader and plug it into your computer.
+
+Run `lsblk` to find out if the SD card is visible.
+
+Finally flash the downloaded HypriotOS image with:
+
+`./flash --userdata wifi.yaml <path-to-image>`
 
 
 
