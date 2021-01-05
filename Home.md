@@ -24,3 +24,14 @@ The final application consists of:
 - [AdGuard Home](https://adguard.com/en/adguard-home/overview.html): DNS server that re-routes tracking domains to a "black hole"
 - [pixelserv-tls](https://kazoo.ga/pixelserv-tls/): Tiny webserver for adblock that responds to all requests with nothing to speed up browsing
 - [Traefik](https://traefik.io/traefik/): Proxy server so AdGuardHome and pixelserv-tls can both use ports 80 and 443
+
+## Install operating system HypriotOS
+
+### HypriotOS
+[HypriotOS](https://blog.hypriot.com/) is based on the official [Raspberry Pi OS](https://en.wikipedia.org/wiki/Raspberry_Pi_OS) (formerly Raspbian). It is smaller than Raspbian and is ready to use Docker swarm. I had problems with Raspbian and docker-compose in the past but not with HypriotOS so far.
+
+**On your Linux computer:**
+[Download the latest Hypriot Docker Image for Raspberry Pi.](https://blog.hypriot.com/downloads/)
+
+### flash: Script to burn HypriotOS to SD card
+The Raspberry Pi Zero W have only WLan, so we need to set that up before the first boot.
