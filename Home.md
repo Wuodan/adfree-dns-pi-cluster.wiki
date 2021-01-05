@@ -97,4 +97,7 @@ _Note: Preserving hosts-file with 'manage_etc_hosts' did not work._
 ### Reduce power consumption
 To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too.
 * Turn off HDMI: `sudo /opt/vc/bin/tvservice -o`
-* Turn off bluetooth: `echo 'dtoverlay=pi3-disable-bt' | sudo tee -a /boot/config.txt`
+* Turn off bluetooth: `printf '\n# disable bluetooth\ndtoverlay=pi3-disable-bt\n' | sudo tee -a /boot/config.txt`
+
+### Update OS and reboot
+`sudo apt update && sudo apt full-upgrade -y && sudo reboot`
