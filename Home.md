@@ -118,3 +118,6 @@ On each Pi, run:
 
 From one Pi (rpi0w-0) probe the other 2 nodes:
 
+`sudo gluster peer probe rpi0w-1`
+
+`sudo gluster peer probe rpi0w-2`
