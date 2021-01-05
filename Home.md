@@ -31,7 +31,8 @@ The final application consists of:
 [HypriotOS](https://blog.hypriot.com/) is based on the official [Raspberry Pi OS](https://en.wikipedia.org/wiki/Raspberry_Pi_OS) (formerly Raspbian). It is smaller than Raspbian and is ready to use Docker swarm. I had problems with Raspbian and docker-compose in the past but not with HypriotOS so far.
 
 **On your Linux computer:**
-[Download the latest Hypriot Docker Image for Raspberry Pi.](https://blog.hypriot.com/downloads/)
+
+Download the latest [Hypriot Docker Image](https://blog.hypriot.com/downloads/) for Raspberry Pi.
 
 ### flash: Script to burn HypriotOS to SD card
 The Raspberry Pi Zero W have only WLan, so we need to set that up before the first boot.
