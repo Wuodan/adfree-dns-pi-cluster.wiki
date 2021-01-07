@@ -1,13 +1,11 @@
-## Install operating system HypriotOS
-
-### HypriotOS
+# HypriotOS
 [HypriotOS](https://blog.hypriot.com/) is based on the official [Raspberry Pi OS](https://en.wikipedia.org/wiki/Raspberry_Pi_OS) (formerly Raspbian). It is smaller than Raspbian and is ready to use Docker swarm. I had problems with Raspbian and docker-compose in the past but not with HypriotOS so far.
 
 **On your Linux computer:**
 
 Download the latest [Hypriot image](https://blog.hypriot.com/downloads/) for Raspberry Pi.
 
-### flash: Script to burn HypriotOS to SD card
+# flash: Script to burn HypriotOS to SD card
 The Raspberry Pi Zero W have only WLan, so we need to set that up before the first boot. For this we use flash and a config file (see bottom of https://blog.hypriot.com/faq/).
 
 > _**Note:** In Raspbian we could place a wpa_supplicant.conf file on the SD card (see [Setting up a Raspberry Pi headless](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md), but I don't know if this would work with HypriotOS._
@@ -45,7 +43,7 @@ Finally flash the downloaded HypriotOS image with:
 
 > _Note: If the script fails with `BLKRRPART failed: Device or resource busy`, then try [this version](https://github.com/Wuodan/flash/blob/hdparm_in_loop/flash), see this [pull-request](https://github.com/hypriot/flash/pull/192)._
 
-## Boot a Raspberry Pi
+# Boot a Raspberry Pi
 
 1. Put the SD card in a Raspberry Pi and power it up. Place it close to the router for better network speed.
 1. On the router check if the Pi is connecting.
