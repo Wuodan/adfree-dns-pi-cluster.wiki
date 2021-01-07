@@ -26,7 +26,11 @@ The final application consists of:
 - [pixelserv-tls](https://kazoo.ga/pixelserv-tls/): Tiny webserver for adblock that responds to all requests with nothing to speed up browsing
 - [Traefik](https://traefik.io/traefik/): Proxy server so AdGuardHome and pixelserv-tls can both use ports 80 and 443
 
-
+## Tutorials:
+1. [Install operating system HypriotOS](https://github.com/Wuodan/adfree-dns-pi-cluster/wiki/Install-operating-system-HypriotOS)
+1. [Persistent storage with GlusterFS](https://github.com/Wuodan/adfree-dns-pi-cluster/wiki/Persistent-storage-with-GlusterFS)
+1. [Pi initial setup](https://github.com/Wuodan/adfree-dns-pi-cluster/wiki/Pi-initial-setup)
+1. [Setup a first Docker service: AdGuardHome](https://github.com/Wuodan/adfree-dns-pi-cluster/wiki/Setup-a-first-Docker-service:-AdGuardHome)
 
 
 
