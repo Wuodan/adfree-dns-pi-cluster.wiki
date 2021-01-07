@@ -6,7 +6,7 @@ If not, execute `sudo /etc/init.d/ntp stop && sudo ntpd -q  -g && sudo reboot`.
 ## Set new password
 Set a new password with `passwd`.
 
-# Disable cloud-init
+## Disable cloud-init
 Disable cloud-init or it will reset hostname and hosts-file. Execute:
 
 ```
