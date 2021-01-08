@@ -2,4 +2,4 @@
 ### [Install operating system HypriotOS](Install-operating-system-HypriotOS)
 ### [Pi initial setup](Pi-initial=setup)
 ### [Persistent storage with GlusterFS](Persistent-storage-with-GlusterFS)
-### [First Docker service: AdGuardHome](First-Docker-service-AdGuardHome)
+### [First Docker service: AdGuardHome](First-Docker-service:-AdGuardHome)
