@@ -27,8 +27,9 @@ This creates a service named `adguardhome` with one container (`replicas`) on a 
 
 The ports are documented [here](https://hub.docker.com/r/adguard/adguardhome). The ports to run a DHCP server are not used in this service.
 
-List the tasks of the service with:
+List the services and the tasks of the adguardhome service with:
 ```
+docker service ls
 docker service ps adguardhome
 ```
 to see:
