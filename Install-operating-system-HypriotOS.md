@@ -48,6 +48,6 @@ Finally flash the downloaded HypriotOS image with:
 1. Put the SD card in a Raspberry Pi and power it up. Place it close to the router for better network speed.
 1. On the router check if the Pi is connecting.
 1. On the router note the IP of the Pi and tell the router to always assign the same IP.
-1. SSH into the Pi
+1. SSH into the Pi with password `hypriot`
 
 If the above works, set a new hostname `rpi0w-1` in the wifi.yaml file and flash the second microSD card. Repeat for the third card with hostname `rpi0w-2`.
