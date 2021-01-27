@@ -19,7 +19,7 @@ sudo touch /etc/cloud/cloud-init.disabled
 To save about 30 mW, disable HDMI and bluetooth. The LED could be disabled too. (More info [here](https://www.pidramble.com/wiki/benchmarks/power-consumption), [here](https://www.jeffgeerling.com/blogs/jeff-geerling/controlling-pwr-act-leds-raspberry-pi) and [here](https://learn.pi-supply.com/make/how-to-save-power-on-your-raspberry-pi/#switch-off-usb-lan-ic).)
 
 ```
-## Turn off HDMI
+# Turn off HDMI
 sudo /opt/vc/bin/tvservice -o
 # Turn off bluetooth
 printf '\n# disable bluetooth\ndtoverlay=pi3-disable-bt\n' | sudo tee -a /boot/config.txt
